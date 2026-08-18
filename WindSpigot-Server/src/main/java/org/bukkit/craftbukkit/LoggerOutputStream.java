@@ -2,6 +2,7 @@ package org.bukkit.craftbukkit;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.Logger;
@@ -21,7 +22,7 @@ public class LoggerOutputStream extends ByteArrayOutputStream {
 	public void flush() throws IOException {
 		synchronized (this) {
 			super.flush();
-			String record = this.toString();
+			String record = new String(this.buf, 0, this.count, StandardCharsets.UTF_8);
 			super.reset();
 
 			if ((record.length() > 0) && (!record.equals(separator))) {

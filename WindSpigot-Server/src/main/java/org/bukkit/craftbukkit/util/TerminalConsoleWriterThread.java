@@ -2,6 +2,8 @@ package org.bukkit.craftbukkit.util;
 
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -12,6 +14,8 @@ import com.mojang.util.QueueLogAppender;
 import jline.console.ConsoleReader;
 
 public class TerminalConsoleWriterThread implements Runnable {
+	private static final Charset CONSOLE_CHARSET = Charset.forName(System.getProperty("terminal.encoding",
+			System.getProperty("os.name", "").startsWith("Windows") ? "GBK" : StandardCharsets.UTF_8.name()));
 	final private ConsoleReader reader;
 	final private OutputStream output;
 
@@ -35,7 +39,7 @@ public class TerminalConsoleWriterThread implements Runnable {
 				if (Main.useJline) {
 					reader.print(ConsoleReader.RESET_LINE + "");
 					reader.flush();
-					output.write(message.getBytes());
+					output.write(message.getBytes(CONSOLE_CHARSET));
 					output.flush();
 
 					try {
@@ -45,7 +49,7 @@ public class TerminalConsoleWriterThread implements Runnable {
 					}
 					reader.flush();
 				} else {
-					output.write(message.getBytes());
+					output.write(message.getBytes(CONSOLE_CHARSET));
 					output.flush();
 				}
 			} catch (IOException ex) {

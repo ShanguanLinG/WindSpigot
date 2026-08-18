@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.PrintStream;
 import java.net.InetAddress;
 import java.net.Proxy;
+import java.nio.charset.StandardCharsets;
 import java.util.Random;
 import java.util.concurrent.Callable;
 import java.util.concurrent.TimeUnit;
@@ -118,8 +119,8 @@ public class DedicatedServer extends MinecraftServer implements IMinecraftServer
 
 		new Thread(new org.bukkit.craftbukkit.util.TerminalConsoleWriterThread(System.out, this.reader)).start();
 
-		System.setOut(new PrintStream(new LoggerOutputStream(logger, Level.INFO), true));
-		System.setErr(new PrintStream(new LoggerOutputStream(logger, Level.WARN), true));
+		System.setOut(new PrintStream(new LoggerOutputStream(logger, Level.INFO), true, StandardCharsets.UTF_8.name()));
+		System.setErr(new PrintStream(new LoggerOutputStream(logger, Level.WARN), true, StandardCharsets.UTF_8.name()));
 		// CraftBukkit end
 
 		thread.setDaemon(true);
